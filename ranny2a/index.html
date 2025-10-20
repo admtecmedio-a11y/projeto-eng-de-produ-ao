@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EngPro - Organizador para Engenheiros de Produção</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #2c3e50;
+            min-height: 100%;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #34495e;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+
+        .header p {
+            margin: 10px 0 0 0;
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tool-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timer-section {
+            text-align: center;
+        }
+
+        .timer-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: #34495e;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .calculator {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .calc-display {
+            grid-column: span 4;
+            padding: 15px;
+            font-size: 1.5em;
+            text-align: right;
+            background: #ecf0f1;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .calc-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 500;
+            cursor: pointer;
+            background: #ecf0f1;
+            color: #2c3e50;
+            transition: all 0.2s ease;
+        }
+
+        .calc-btn:hover {
+            background: #d5dbdb;
+        }
+
+        .calc-btn.operator {
+            background: #3498db;
+            color: white;
+        }
+
+        .calc-btn.operator:hover {
+            background: #2980b9;
+        }
+
+        .calc-btn.equals {
+            background: #27ae60;
+            color: white;
+        }
+
+        .calc-btn.equals:hover {
+            background: #229954;
+        }
+
+        .task-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        .task-input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .task-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .task-item.completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+            border-left-color: #27ae60;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.9em;
+        }
+
+        .preset-times {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            padding: 8px 16px;
+            background: #ecf0f1;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            color: #2c3e50;
+        }
+
+        .preset-btn:hover {
+            background: #d5dbdb;
+        }
+
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-display {
+                font-size: 2.5em;
+            }
+            
+            .calculator {
+                gap: 8px;
+            }
+            
+            .calc-btn {
+                padding: 12px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ EngPro</h1>
+            <p>Organizador Profissional para Engenheiros de Produção</p>
+        </div>
+
+        <div class="tools-grid">
+            <!-- Timer Pomodoro -->
+            <div class="tool-card">
+                <div class="tool-title">
+                    ⏱️ Timer Pomodoro
+                </div>
+                <div class="timer-section">
+                    <div class="preset-times">
+                        <button class="preset-btn" onclick="setTimer(25)">25min</button>
+                        <button class="preset-btn" onclick="setTimer(15)">15min</button>
+                        <button class="preset-btn" onclick="setTimer(5)">5min</button>
+                        <button class="preset-btn" onclick="setTimer(1)">1min</button>
+                    </div>
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                    <div class="timer-controls">
+                        <button class="btn btn-success" onclick="startTimer()">Iniciar</button>
+                        <button class="btn btn-secondary" onclick="pauseTimer()">Pausar</button>
+                        <button class="btn btn-danger" onclick="resetTimer()">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculadora -->
+            <div class="tool-card">
+                <div class="tool-title">
+                    🧮 Calculadora de Produção
+                </div>
+                <input type="text" class="calc-display" id="calcDisplay" value="0" readonly>
+                <div class="calculator">
+                    <button class="calc-btn" onclick="clearCalc()">C</button>
+                    <button class="calc-btn" onclick="deleteLast()">⌫</button>
+                    <button class="calc-btn operator" onclick="appendToCalc('/')">/</button>
+                    <button class="calc-btn operator" onclick="appendToCalc('*')">×</button>
+                    
+                    <button class="calc-btn" onclick="appendToCalc('7')">7</button>
+                    <button class="calc-btn" onclick="appendToCalc('8')">8</button>
+                    <button class="calc-btn" onclick="appendToCalc('9')">9</button>
+                    <button class="calc-btn operator" onclick="appendToCalc('-')">-</button>
+                    
+                    <button class="calc-btn" onclick="appendToCalc('4')">4</button>
+                    <button class="calc-btn" onclick="appendToCalc('5')">5</button>
+                    <button class="calc-btn" onclick="appendToCalc('6')">6</button>
+                    <button class="calc-btn operator" onclick="appendToCalc('+')">+</button>
+                    
+                    <button class="calc-btn" onclick="appendToCalc('1')">1</button>
+                    <button class="calc-btn" onclick="appendToCalc('2')">2</button>
+                    <button class="calc-btn" onclick="appendToCalc('3')">3</button>
+                    <button class="calc-btn equals" onclick="calculateResult()" rowspan="2">=</button>
+                    
+                    <button class="calc-btn" onclick="appendToCalc('0')" style="grid-column: span 2;">0</button>
+                    <button class="calc-btn" onclick="appendToCalc('.')">.</button>
+                </div>
+            </div>
+
+            <!-- Lista de Tarefas -->
+            <div class="tool-card">
+                <div class="tool-title">
+                    📋 Gerenciador de Tarefas
+                </div>
+                <input type="text" class="task-input" id="taskInput" placeholder="Digite uma nova tarefa..." onkeypress="handleTaskEnter(event)">
+                <button class="btn btn-primary" onclick="addTask()" style="width: 100%; margin-bottom: 20px;">Adicionar Tarefa</button>
+                <div class="task-list" id="taskList">
+                    <!-- Tarefas serão adicionadas aqui -->
+                </div>
+            </div>
+
+            <!-- Calculadora de Eficiência -->
+            <div class="tool-card">
+                <div class="tool-title">
+                    📊 Calculadora de Eficiência
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Produção Planejada:</label>
+                    <input type="number" id="plannedProduction" class="task-input" placeholder="Ex: 1000 unidades">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Produção Real:</label>
+                    <input type="number" id="actualProduction" class="task-input" placeholder="Ex: 850 unidades">
+                </div>
+                <button class="btn btn-primary" onclick="calculateEfficiency()" style="width: 100%; margin-bottom: 15px;">Calcular Eficiência</button>
+                <div id="efficiencyResult" style="padding: 15px; background: #f8f9fa; border-radius: 8px; text-align: center; font-weight: 500;">
+                    Resultado aparecerá aqui
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Timer Variables
+        let timerInterval;
+        let timeLeft = 25 * 60; // 25 minutes in seconds
+        let isRunning = false;
+
+        // Calculator Variables
+        let calcExpression = '';
+        let calcResult = '0';
+
+        // Task Variables
+        let tasks = [];
+        let taskIdCounter = 0;
+
+        // Timer Functions
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function setTimer(minutes) {
+            timeLeft = minutes * 60;
+            updateTimerDisplay();
+            if (isRunning) {
+                pauseTimer();
+            }
+        }
+
+        function startTimer() {
+            if (!isRunning) {
+                isRunning = true;
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    
+                    if (timeLeft <= 0) {
+                        pauseTimer();
+                        // Timer finished notification
+                        document.getElementById('timerDisplay').style.color = '#e74c3c';
+                        setTimeout(() => {
+                            document.getElementById('timerDisplay').style.color = '#34495e';
+                        }, 3000);
+                    }
+                }, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            isRunning = false;
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timeLeft = 25 * 60;
+            updateTimerDisplay();
+        }
+
+        // Calculator Functions
+        function appendToCalc(value) {
+            if (calcResult === '0' && !isNaN(value)) {
+                calcResult = value;
+            } else {
+                calcResult += value;
+            }
+            document.getElementById('calcDisplay').value = calcResult;
+        }
+
+        function clearCalc() {
+            calcResult = '0';
+            calcExpression = '';
+            document.getElementById('calcDisplay').value = calcResult;
+        }
+
+        function deleteLast() {
+            if (calcResult.length > 1) {
+                calcResult = calcResult.slice(0, -1);
+            } else {
+                calcResult = '0';
+            }
+            document.getElementById('calcDisplay').value = calcResult;
+        }
+
+        function calculateResult() {
+            try {
+                const expression = calcResult.replace(/×/g, '*');
+                const result = eval(expression);
+                calcResult = result.toString();
+                document.getElementById('calcDisplay').value = calcResult;
+            } catch (error) {
+                calcResult = 'Erro';
+                document.getElementById('calcDisplay').value = calcResult;
+                setTimeout(() => {
+                    clearCalc();
+                }, 2000);
+            }
+        }
+
+        // Task Functions
+        function addTask() {
+            const taskInput = document.getElementById('taskInput');
+            const taskText = taskInput.value.trim();
+            
+            if (taskText) {
+                const task = {
+                    id: taskIdCounter++,
+                    text: taskText,
+                    completed: false
+                };
+                
+                tasks.push(task);
+                taskInput.value = '';
+                renderTasks();
+            }
+        }
+
+        function handleTaskEnter(event) {
+            if (event.key === 'Enter') {
+                addTask();
+            }
+        }
+
+        function toggleTask(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.completed = !task.completed;
+                renderTasks();
+            }
+        }
+
+        function deleteTask(taskId) {
+            tasks = tasks.filter(t => t.id !== taskId);
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const taskList = document.getElementById('taskList');
+            taskList.innerHTML = '';
+            
+            tasks.forEach(task => {
+                const taskItem = document.createElement('div');
+                taskItem.className = `task-item ${task.completed ? 'completed' : ''}`;
+                
+                taskItem.innerHTML = `
+                    <span>${task.text}</span>
+                    <div class="task-actions">
+                        <button class="btn btn-success btn-small" onclick="toggleTask(${task.id})">
+                            ${task.completed ? '↶' : '✓'}
+                        </button>
+                        <button class="btn btn-danger btn-small" onclick="deleteTask(${task.id})">✕</button>
+                    </div>
+                `;
+                
+                taskList.appendChild(taskItem);
+            });
+        }
+
+        // Efficiency Calculator
+        function calculateEfficiency() {
+            const planned = parseFloat(document.getElementById('plannedProduction').value);
+            const actual = parseFloat(document.getElementById('actualProduction').value);
+            const resultDiv = document.getElementById('efficiencyResult');
+            
+            if (isNaN(planned) || isNaN(actual) || planned <= 0) {
+                resultDiv.innerHTML = '<span style="color: #e74c3c;">Por favor, insira valores válidos</span>';
+                return;
+            }
+            
+            const efficiency = (actual / planned) * 100;
+            const color = efficiency >= 90 ? '#27ae60' : efficiency >= 70 ? '#f39c12' : '#e74c3c';
+            
+            resultDiv.innerHTML = `
+                <div style="color: ${color}; font-size: 1.2em; margin-bottom: 10px;">
+                    Eficiência: ${efficiency.toFixed(1)}%
+                </div>
+                <div style="font-size: 0.9em; color: #7f8c8d;">
+                    ${actual.toLocaleString()} / ${planned.toLocaleString()} unidades
+                </div>
+            `;
+        }
+
+        // Initialize
+        updateTimerDisplay();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98e9149cd143f617',t:'MTc2MDQ2NTkxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+    
+   
